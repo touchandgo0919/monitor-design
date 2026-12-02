@@ -1,0 +1,6 @@
+[submodule "monitor-frontend"]
+	path = monitor-frontend
+	url = https://github.com/touchandgo0919/monitor-frontend.git
+[submodule "monitor-backend"]
+	path = monitor-backend
+	url = https://github.com/touchandgo0919/monitor-backend.git
