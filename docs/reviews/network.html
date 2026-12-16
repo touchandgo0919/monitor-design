@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS 监控 · 分段观察</title>
+<style>body{font:16px/1.75 system-ui;color:#18314b;max-width:860px;margin:4vh auto;padding:0 5vw;background:#f6f8fb}h1{line-height:1.3}article,svg{background:white;border:1px solid #dce4ef;border-radius:18px;box-sizing:border-box}article{margin:18px 0;padding:1rem 5%}svg{width:100%}h2{font-size:19px}strong,a{color:#006b58}code{overflow-wrap:anywhere}</style>
+<h1>VPS 监控 · 分段观察</h1>
+<p id="stage"><strong>已上线 · 2026-12-16</strong>　<a href="https://vps.zhaoyouning.com/">打开监控</a>，选择「网络链路」或「资源历史」。五台主机、19 条探测链路已上报。保留手动切换，未调整代理或转发。</p>
+<svg viewBox="0 0 370 168" role="img" aria-label="本机探测直连和阿里入口，阿里探测海外节点，海外节点探测住宅代理和运营商参考地址">
+<g fill="none" stroke="#40a592" stroke-width="2"><path d="M55 70H132L185 43H270M55 70V22H185V43M185 43V124H259"/></g>
+<g fill="#e5f3fb"><rect x="5" y="54" width="64" height="32" rx="8"/><rect x="83" y="54" width="58" height="32" rx="8"/><rect x="151" y="30" width="90" height="49" rx="8"/><rect x="254" y="20" width="110" height="47" rx="8"/><rect x="245" y="103" width="119" height="44" rx="8"/></g>
+<g text-anchor="middle" fill="#164366" font-size="13"><text x="37" y="75">本机</text><text x="112" y="75">阿里云</text><text x="196" y="49">Bandwagon</text><text x="196" y="67">Oracle KIX</text><text x="309" y="40">IPRoyal</text><text x="309" y="56">Webshare</text><text x="304" y="122">电信 / 联通 / 移动</text><text x="304" y="138">ICMP 参考点</text><text x="87" y="128">各段独立采样</text></g></svg>
+<article><h2>怎样判断故障位置</h2><p>对齐同一分钟的结果。如果本机到海外失败而到阿里正常，检查阿里到海外。若两者都通，再看海外到住宅代理。TCP 只测建连，无法确认协议认证、转发成功或实际出口。ICMP 可能被限速，不能据此认定封禁。</p>
+<p>沿用独立采集器和 SQLite，无需新增管理端口。集中部署 Komari 能缩短通用功能的开发时间，但需另接 Home、任务和备份，且仍需自定义分段探测。</p></article>
+<article><h2>当前覆盖</h2>
+<p>家宽端实际来源是这台 MacBook 的 en0，随用户登录启动。电脑移动后测的是新网络，休眠时没有探测。Mac mini 暂未接入，现有 SSH 密钥未通过验证。</p>
+<p>5 条本机 TCP 连接包括国内对照、两条直连和两个阿里入口。阿里云另测 2 条到海外的连接。每个海外网关再测 3 个出口及 3 个运营商参考点。三网探测只允许专用监控组创建 ICMP Echo 套接字。</p>
+<p>每分钟采样，连续三分钟完全失败时在站内告警。灰色不计可用率。主机资源和网卡流量从接入后累计，历史保留约 35 天。Bandwagon 按纽约时间 13 日重置估算双向流量，Oracle 两台按 UTC 自然月合计发送量。账单与重置日仍需以服务商为准。</p></article>
+<article><h2>验收和恢复</h2><p>后端 <code>50a62be</code>，前端 <code>7e66a32</code>。五台机器的 agent.py、links.py 和服务端及新页面运行文件已比对 SHA-256。线上首页已加载新入口，未授权读取历史返回 401。</p>
+<p>运行 <code>python3 -m unittest discover -s monitor-backend</code>，9 项通过。Chrome 使用线上聚合样本和本地模拟登录，在 1350、390、320 像素宽度验证视图切换、筛选与四档时段，另用模拟数据验证连续失败与缺测后的恢复提示。未停机制造真实故障，未实测完整月周期或重新登录真实管理员会话。</p>
+<p>恢复时先卸载本机 LaunchAgent <code>com.zhaoyouning.vps-probe</code>，从各主机 <code>/root/vps-agent-before-insights</code> 还原采集器并重启。两台网关撤去本次专用 sysctl 文件，核实原值后恢复 ping_group_range。主站从 <code>/root/vps-monitor-before-insights</code> 还原服务与静态文件，撤销独立探针令牌并重启服务。新增表可保留，避免覆盖最新指标。</p><p>配置及数据口径见 <code>monitor-backend/README.md</code>。探测目标以 <code>monitor-backend/links.py</code> 和各机私有配置为准。</p></article>
+</html>

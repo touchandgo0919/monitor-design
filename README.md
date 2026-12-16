@@ -9,6 +9,8 @@
 
 线上站点：[vps.zhaoyouning.com](https://vps.zhaoyouning.com/)；当前部署在 Oracle AMD-2。页面仅允许 Home 管理员查看。五台服务器每 10 秒主动上报 CPU、内存、磁盘、网络速率与运行时间；45 秒未上报则显示离线。定时任务探针每两分钟采集 systemd timer 与 cron 的安全摘要。
 
+网络链路按本机、阿里云、海外网关和三网参考点分段观察，资源历史覆盖五台主机。设计、验证和恢复方式见 [网络监控评审](docs/reviews/network.html)。
+
 ## 获取源码
 
 ```sh
@@ -36,12 +38,12 @@ git commit -m "Update monitor components"
 五台服务器上的 agent.py ──HTTPS + 每台独立的 Bearer token──> POST /api/ingest
                                                             │
                                                             ▼
-                                                       SQLite 最新快照
+                                                       SQLite 快照和分钟历史
                                                             │
-Home 管理员登录 ──Home 授权桥──> /api/login ──管理员会话──> /api/nodes、/api/tasks
+Home 管理员登录 ──Home 授权桥──> /api/login ──管理员会话──> /api/nodes、/api/tasks、/api/insights
                                                             │
                                                             ▼
-                                             地图、节点卡片、定时任务对话框
+                                             地图、节点卡片、定时任务、链路与历史
 ```
 
 北京和大阪各有两台机器。地图按城市聚合为一个带数量的标记，点击标记会在该城市的机器之间切换；点击顶部卡片可以直接选中具体机器。列表视图保留每台机器的完整指标。
