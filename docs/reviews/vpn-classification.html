@@ -25,7 +25,7 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}th,td{v
 <nav aria-label="页内导航"><div><b>VPS Monitor</b><a href="#preview">预览</a><a href="#rules">判断规则</a><a href="#checks">验证</a><a href="#release">部署</a></div></nav>
 <main>
 <header>
-<p>VPN 访问　/　增量改动　·　本地验证通过，未发布</p>
+<p>VPN 访问　/　已上线　·　2027-01-01 23:15 北京时间　·　<a href="https://vps.zhaoyouning.com/#vpn">打开线上页面</a></p>
 <h1>按设备查看出口 IP 的变化</h1>
 <p>在“本人设备”里看 MacBook 和 Mac mini 最近从哪里联网。点开出口历史，可以查看连续采样期间换过几次 IP，再点一个地址即可查看两条线路上的相关记录。</p>
 <div class="callout"><b>能确认到哪一步</b>　同一设备连续两分钟的公网出口可以比较。换网、运营商重新分配地址等原因仍需结合设备和网络记录判断。同出口的其他连接保留独立分类。</div>
@@ -56,13 +56,19 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}th,td{v
 <p class="sources">代码依据　<a href="../../monitor-backend/links.py">Mac 探针</a> · <a href="../../monitor-backend/nginx/vps-monitor.conf">代理来源</a> · <a href="../../monitor-backend/server.py">上报与管理员权限</a> · <a href="../../monitor-backend/vpn.py">出口核对与分类</a> · <a href="../../monitor-frontend/static/vpn.js">页面与导出</a></p>
 </section>
 <section id="checks">
-<h2><span>03</span>本地验证</h2>
+<h2><span>03</span>验证结果</h2>
+<h3>线上验收 · 2027-01-01 北京时间</h3>
+<p>23:15 在 Oracle AMD-2 更新监控站。部署前已备份程序和 SQLite 并检查完整性。后端 <code>86196bf</code>、前端 <code>1f5da22</code>、主仓发布提交 <code>ee1889c</code>。监控程序的 5 个增量文件与提交内容一致。只重启监控站，保留 VPN、Xray、转发与探针配置。</p>
+<p>公网健康检查返回 200，匿名请求 VPN 接口返回 401。Home 首次授权提示暂不可用，重试通过。已在 Chrome 的管理员页面核对 24 小时视图，访问明细 6 行，其中 4 行符合异常提醒条件。两台网关都未启用 Xray 访问日志，已认证计数为 0，无法从该数字判断实际使用人数。</p>
+<p>23:25 复查时，五台主机和三个 VPN 采集端持续上报，监控服务无异常重启。四个时间范围的来源数和 ALi 流量核对通过。24 小时视图共 24 行，另有 15 行疑似探测和 3 行失败，均可在全部记录中查看。</p>
+<div class="callout"><b>为何线上暂时没有本人设备</b>　23:16 至 23:25，MacBook 连续上报 10 个分钟样本。监控站收到的上报来自一个固定 IP，阿里云两个端口同分钟的零字节连接来自另一个固定 IP，两边没有匹配。系统未将这些连接归给本人。该时段未见频繁换 IP，无法由此推断长期变化。Mac mini 尚未注册探针。上方截图仅用模拟数据演示核对成功后的界面。</div>
+<h3>本地回归</h3>
 <ul>
 <li><a href="../../monitor-backend/test_vpn.py">后端测试</a> 全部 51 项通过，含 22 项 VPN 测试。覆盖身份校验、同出口多设备、离线补报、缺失端口、连续换 IP 后换回、标记恢复、增长提醒和到期清理。</li>
 <li><a href="../../tests/vpn_browser.py">本地 HTTPS 服务</a> 配合 <a href="../../tests/vpn_browser.cjs">Chromium 浏览器测试</a>，在 320 至 1560 像素间检查了 11 种宽度。核验设备历史、四个时段、五种筛选、认证缺失提示、每日明细、备注保存和 CSV 内容。测试只访问回环地址。</li>
 <li><a href="../../tests/vpn_history.py">旧库升级与 30 天模拟</a> 验证重复初始化后原有记录、流量和备注不变。17.28 万条访问记录和 8.64 万条设备采样下，本机 SQLite 3.53.3 的 24 小时与 30 天完整查询分别约 0.05 秒和 0.64 秒。实际耗时随服务器和 IP 分布变化。</li>
 </ul>
-<p class="callout"><b>尚未在线验证</b>　新增采样从版本部署后开始积累，无法反推过去每一分钟的设备身份。当前截图只演示交互。上线后需确认真实 Mac 上报路径和两个端口的匹配情况。</p>
+<p>设备出口从版本部署后开始采样，无法补推此前的设备归属。已验证真实数据不匹配时保留未知状态，双端口匹配成功与地址变化通过本地模拟验证。</p>
 </section>
 <section id="release">
 <h2><span>04</span>从既有 VPN 访问版本升级</h2>
@@ -74,7 +80,7 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}th,td{v
 </ol>
 <p class="sources">延伸阅读　<a href="./vpn-access.html">原版采集与发布记录</a> · <a href="../../monitor-backend/README.md">后端说明</a> · <a href="../../monitor-frontend/README.md">前端说明</a></p>
 </section>
-<footer>VPS Monitor · 本地审阅材料 · 图中均为模拟地址</footer>
+<footer>VPS Monitor · 发布与验收记录 · 图中均为模拟地址</footer>
 </main>
 <script>
 const controls = document.querySelectorAll('button[aria-controls]');
