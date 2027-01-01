@@ -40,13 +40,17 @@ git commit -m "Update monitor components"
                                                             ▼
                                                        SQLite 快照和分钟历史
                                                             │
-Home 管理员登录 ──Home 授权桥──> /api/login ──管理员会话──> /api/nodes、/api/operations、/api/insights
+Home 管理员登录 ──Home 授权桥──> /api/login ──管理员会话──> /api/nodes、/api/operations、/api/insights、/api/vpn
                                                             │
                                                             ▼
-                                             节点总览、网络链路、资源历史、证书监控、定时任务
+                                             节点总览、网络链路、VPN 访问、资源历史、证书监控、定时任务
 ```
 
 北京和大阪各有两台机器。点击城市标记可直接选择同城机器，地图、列表和资源历史共用节点选择。手机使用底部导航。
+
+[VPN 访问](https://vps.zhaoyouning.com/#vpn) 分别展示 tt（Oracle AMD-1）与 zz（Bandwagon）。生产环境在阿里云中转和两个网关启用了独立定时任务，每分钟读取既有日志与入口计数，监控库保留 30 天记录。新安装默认不开启采集。见 [页面、测试与部署验收记录](docs/reviews/vpn-access.html)。
+
+[设备出口与访问分类](docs/reviews/vpn-classification.html) 记录后续本地版本的判断条件、桌面和手机预览、验证结果与增量部署步骤。设备出口只能说明网络地址重合，VPN 认证另看 Xray 记录。
 
 [证书监控](https://vps.zhaoyouning.com/#cert) 每小时检查野人说生产和沙箱各三个域名。按域名查看到期日、校验与续签状态，可进入对应的定时任务核对巡检和节点邮件结果。完整交互见[离线设计与验证记录](docs/reviews/monitor-interactions.html)。
 
