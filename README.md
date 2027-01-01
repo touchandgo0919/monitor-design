@@ -40,13 +40,15 @@ git commit -m "Update monitor components"
                                                             ▼
                                                        SQLite 快照和分钟历史
                                                             │
-Home 管理员登录 ──Home 授权桥──> /api/login ──管理员会话──> /api/nodes、/api/tasks、/api/insights
+Home 管理员登录 ──Home 授权桥──> /api/login ──管理员会话──> /api/nodes、/api/operations、/api/insights
                                                             │
                                                             ▼
-                                             地图、节点卡片、定时任务、链路与历史
+                                             节点总览、网络链路、资源历史、证书监控、定时任务
 ```
 
-北京和大阪各有两台机器。地图按城市聚合为一个带数量的标记，点击标记会在该城市的机器之间切换；点击顶部卡片可以直接选中具体机器。列表视图保留每台机器的完整指标。
+北京和大阪各有两台机器。点击城市标记可直接选择同城机器，地图、列表和资源历史共用节点选择。手机使用底部导航。
+
+[证书监控](https://vps.zhaoyouning.com/#cert) 每小时检查野人说生产和沙箱各三个域名。按域名查看到期日、校验与续签状态，可进入对应的定时任务核对巡检和节点邮件结果。完整交互见[离线设计与验证记录](docs/reviews/monitor-interactions.html)。
 
 ## 部署与安全
 
